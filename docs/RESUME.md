@@ -11,8 +11,8 @@
 | Total automated tests | 169 across 12 suites (server only so far) | CI log |
 | Backend coverage | services 94.6% statements, 97.6% lines; utils 95.8% / 95.7%; whole server 86.4% / 88.2% | coverage report |
 | Postman assertions passing | 47 / 47 across 27 requests (Newman, local run) | Newman summary |
-| Lighthouse (Perf / A11y / Best Practices / SEO) | [ ] pending | Chrome Lighthouse on live URL |
-| Live URL | [ ] pending | Vercel |
+| Lighthouse (Perf / A11y / Best Practices / SEO) | 98 / 100 / 96 / 91 | Chrome Lighthouse on live URL |
+| Live URL | https://workspace-scheduler.vercel.app | Vercel |
 | GitHub repo | https://github.com/cs-amit7/workspace-scheduler | |
 | API docs link | [ ] pending | Postman published docs |
 
@@ -21,11 +21,16 @@
 
 ## 3. Bullet options (pick 3–4)
 - Built a full-stack workspace booking platform (React, Node/Express, MongoDB) where users browse rooms/desks by amenity and capacity and reserve 30-minute slots; deployed on Vercel, Render and MongoDB Atlas.
+
 - Eliminated double-booking at the database level using a unique partial multikey index on 30-minute time slots; a concurrency suite firing up to 60 parallel requests per scenario confirmed exactly one winner per contested slot and zero double-bookings, stable across 10 consecutive runs.
+
 - Built and tested a REST API with Google OAuth 2.0 (Passport.js), JWT auth in httpOnly cookies, role-based access, rate limiting and Zod validation: 169 automated tests with 94%+ coverage on the service and utility layers, run on every push through GitHub Actions CI.
-- Designed and documented a REST API; automated contract tests in Postman/Newman ([N] assertions) and unit/integration tests ([N] tests, [N]% service-layer coverage) run in a GitHub Actions CI pipeline.
+
+Designed and documented a REST API; automated contract tests in Postman/Newman (47 assertions across 27 requests) and unit/integration tests (169 tests, 86%+ overall backend coverage) run in a GitHub Actions CI pipeline.
+
 - Handled time correctly end-to-end (UTC storage, local display) and computed live Upcoming/Active/Completed status badges client-side, avoiding stale stored state.
-- Shipped a responsive, keyboard-accessible UI with a 30-minute availability grid (Lighthouse accessibility [N]).
+
+- Shipped a responsive, keyboard-accessible UI with a 30-minute availability grid (Lighthouse Accessibility: 100).
 
 **One-liner (LinkedIn/portfolio):** Workspace booking app with database-enforced conflict prevention, Google OAuth, and a tested, documented, CI-backed API.
 
@@ -45,7 +50,7 @@ React, Node.js, Express, MongoDB/Mongoose, REST API design, OAuth 2.0, JWT, Zod,
 
 **Why cookie JWT, not localStorage?** httpOnly cookies aren't readable by JavaScript, reducing XSS token theft. SameSite=Lax plus a JSON-only API and CORS whitelist mitigate CSRF.
 
-**Why the Vercel rewrite?** Makes the API same-origin so cookies are first-party and OAuth redirects stay on one domain.
+**Why the Vercel rewrite?** The Vercel rewrite provides a cleaner API path and forwards frontend API requests to the backend hosted on Render.
 
 **How did you handle time zones?** Everything UTC in DB/API; UI converts. Date-picker maps a local day to a UTC window. Tested under a different timezone.
 
@@ -53,7 +58,7 @@ React, Node.js, Express, MongoDB/Mongoose, REST API design, OAuth 2.0, JWT, Zod,
 
 **What would you do with more time?** Notifications, recurring bookings, refresh tokens/revocation, per-resource business hours, Redis-backed rate limiting, calendar sync.
 
-**What was hardest?** (Fill with your real story — e.g. discovering the write-skew issue with transactions, or cookie behaviour across domains.)
+**What was hardest?** The hardest part was deploying OAuth securely across Vercel and Render. I had to troubleshoot redirect URI mismatches, cross-domain authentication issues, environment variables, and production configuration before achieving a fully working login flow.
 
 ## 6. Honesty checklist before sending the resume
 - [ ] Every number above is measured, not guessed

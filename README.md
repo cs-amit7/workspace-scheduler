@@ -2,10 +2,26 @@
 
 Browse meeting rooms and study desks, check amenities, and book 30-minute slots — with **database-enforced protection against double-booking**.
 
-<!-- TODO: replace after deploy -->
-**Live demo:** _https://your-app.vercel.app_ · **API docs:** _Postman published link_ · ![CI](https://github.com/cs-amit7/workspace-scheduler/actions/workflows/ci.yml/badge.svg)
+**Live demo:** [https://workspace-scheduler.vercel.app](https://workspace-scheduler.vercel.app)
+**API docs:** _Postman published link_ · ![CI](https://github.com/cs-amit7/workspace-scheduler/actions/workflows/ci.yml/badge.svg)
 
-<!-- TODO: add screenshot / GIF of dashboard and slot grid -->
+
+# Screenshots
+
+## Login Page
+![LOGIN](docs/screenshots/login-page.png)
+
+## Dashboard
+![DASHBOARD](docs/screenshots/dashboard.png)
+
+## Resources
+![Resources](docs/screenshots/resources.png)
+
+## My Bookings
+![BOOKINGS](docs/screenshots/my-bookings.png)
+
+## Admin Panel
+![ADMIN](docs/screenshots/admin-page.png)
 
 ## Features
 - Google OAuth 2.0 sign-in (+ one-click demo login), JWT in httpOnly cookie, user/admin roles
@@ -90,7 +106,7 @@ Full reference: [`docs/API.md`](docs/API.md). Import [`postman/`](postman) into 
 | [Deployment](docs/DEPLOYMENT.md) | Vercel + Render + Atlas, free tier |
 | [Decision Log](docs/DECISION_LOG.md) | Why things are the way they are |
 | [Agent rules](AGENT_RULES.md) | Context file for the coding assistant |
-
+ 
 ## Deployment
 Vercel (client) + Render (API) + MongoDB Atlas M0, all free tier. Render's free instance sleeps after 15 min idle, so the first request may take about a minute. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
